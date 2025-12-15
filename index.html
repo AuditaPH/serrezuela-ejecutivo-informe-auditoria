@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe de Etapa de Auditoría</title>
+    <!-- 
+    ==========================================
+    © 2025 AUDITAPH - TODOS LOS DERECHOS RESERVADOS
+    Este código es propiedad exclusiva de AUDITAPH
+    Su uso, copia o distribución no autorizada está prohibida
+    ==========================================
+    -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        :root {
+            --primary: #272840;
+            --secondary: #4F5573;
+            --tertiary: #73624D;
+            --accent: #BFAE9F;
+            --light: #FFFFFF;
+            --bg-light: #F8F9FA;
+            --verde-completado: #A8D08D;
+            --amarillo-plazo-original: #F5F352;
+            --naranja-extension1: #FFBA27;
+            --naranja-extension2: #FF8916;
+            --naranja-proceso: #F4B084;
+            --amarillo-no-iniciado: #FFE699;
+            --rojo-alto: #E74C3C;
+            --amarillo-medio: #F39C12;
+            --verde-bajo: #27AE60;
+            --border-subtle: rgba(39, 40, 64, 0.1);
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.12);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.15);
+        }
+
+        body::before {
+            content: '© AUDITAPH - Documento Protegido';
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: 72px;
+            color: rgba(39, 40, 64, 0.03);
+            z-index: 9999;
+            pointer-events: none;
+            white-space: nowrap;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, var(--bg-light) 0%, #FFFFFF 100%);
+            color: var(--primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--light);
+            padding: 3rem 2rem;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-section {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 0.8rem;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .logo-section img {
+            height: 80px;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+        }
+
+        .header-title {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .header-title h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .header-info {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .info-item {
+            text-align: center;
+        }
+
+        .info-label {
+            font-size: 0.85rem;
+            opacity: 0.85;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+        }
+
+        .info-value {
+            font-size: 1.2rem;
+            font-weight: 600;
+            opacity: 0.95;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2.5rem 2rem;
+        }
+
+        /* ===== TABS ===== */
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+            border-bottom: 2px solid var(--border-subtle);
+            animation: fadeIn 0.8s ease-out 0.6s both;
+        }
+
+        .tab {
+            padding: 1rem 2rem;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--secondary);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 8px 8px 0 0;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.95rem;
+        }
+
+        .tab::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .tab:hover {
+            color: var(--primary);
+            background: rgba(79, 85, 115, 0.05);
+        }
+
+        .tab:hover::after {
+            transform: scaleX(1);
+        }
+
+        .tab.active {
+            color: var(--primary);
+            background: var(--light);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .tab.active::after {
+            transform: scaleX(1);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== KPI CARDS ===== */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+            animation: fadeIn 0.8s ease-out 0.7s both;
+        }
+
+        .kpi-card {
+            background: var(--light);
+            padding: 2.5rem 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid var(--border-subtle);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .kpi-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .kpi-card:hover::before {
+            transform: translateX(0);
+        }
+
+        .kpi-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .kpi-value {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--tertiary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .kpi-label {
+            font-size: 0.95rem;
+            color: var(--secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .kpi-percentage {
+            font-size: 0.9rem;
+            color: var(--accent);
+            margin-top: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* ===== CHART CONTAINER ===== */
+        .chart-container {
+            background: var(--light);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 2.5rem;
+            border: 1px solid var(--border-subtle);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .chart-title {
+            font-size: 1.6rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            font-weight: 700;
+            position: relative;
+            padding-left: 16px;
+        }
+
+        .chart-title::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            width: 4px;
+            height: 24px;
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        /* ===== TABLA DE GASTOS ===== */
+        .table-container {
+            overflow-x: auto;
+            margin-top: 1.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        table thead {
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--light);
+        }
+
+        table th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.85rem;
+        }
+
+        table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-subtle);
+            transition: background 0.2s ease;
+        }
+
+        table tbody tr {
+            transition: all 0.2s ease;
+        }
+
+        table tbody tr:hover {
+            background: rgba(79, 85, 115, 0.05);
+            box-shadow: inset 0 0 0 1px var(--border-subtle);
+        }
+
+        table tbody tr:last-child td {
+            border-bottom: 2px solid var(--secondary);
+            background: rgba(39, 40, 64, 0.02);
+        }
+
+        .valor-highlight {
+            color: var(--rojo-alto);
+            font-weight: 700;
+        }
+
+        /* ===== GANTT CHART ===== */
+        .gantt-wrapper {
+            overflow-x: auto;
+            margin-top: 2rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .gantt-container {
+            min-width: 1200px;
+            padding: 2rem;
+            background: var(--light);
+        }
+
+        .gantt-header {
+            display: grid;
+            grid-template-columns: 280px repeat(12, 1fr);
+            gap: 2px;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .gantt-month {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--light);
+            padding: 1rem;
+            text-align: center;
+            border-radius: 6px;
+        }
+
+        .gantt-row {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 2px;
+            margin-bottom: 1rem;
+            align-items: center;
+        }
+
+        .gantt-task-name {
+            padding: 1rem;
+            background: rgba(79, 85, 115, 0.08);
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--primary);
+            transition: all 0.2s ease;
+            font-size: 0.95rem;
+            word-break: break-word;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .gantt-task-name:hover {
+            background: rgba(79, 85, 115, 0.15);
+            transform: translateX(4px);
+        }
+
+        .gantt-timeline {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 2px;
+            height: 50px;
+        }
+
+        .gantt-bar {
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+        }
+
+        .gantt-bar:hover {
+            box-shadow: var(--shadow-md);
+            transform: scaleY(1.1);
+        }
+
+        .bar-completado {
+            background: linear-gradient(90deg, var(--verde-completado), #8BC34A);
+        }
+
+        .bar-extension1 {
+            background: var(--naranja-extension1);
+            border: 2px solid #E6A31F;
+        }
+
+        .bar-extension2 {
+            background: var(--naranja-extension2);
+            border: 2px solid #E67812;
+        }
+
+        .bar-proceso {
+            background: linear-gradient(90deg, var(--naranja-proceso), #F5A470);
+        }
+
+        .bar-no-iniciado {
+            background: var(--amarillo-plazo-original);
+            border: 2px solid #E6DB3A;
+        }
+
+        /* ===== PROGRESS BAR ===== */
+        .progress-bar-container {
+            height: 8px;
+            background: var(--border-subtle);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light);
+            font-size: 0.75rem;
+            font-weight: 700;
+            transition: width 0.5s ease;
+        }
+
+        /* ===== BADGES ===== */
+        .badge {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-nuevo {
+            background: #FF6B6B;
+            color: var(--light);
+        }
+
+        .badge-alto {
+            background: rgba(231, 76, 60, 0.15);
+            color: var(--rojo-alto);
+        }
+
+        .badge-medio {
+            background: rgba(243, 156, 18, 0.15);
+            color: var(--amarillo-medio);
+        }
+
+        .badge-bajo {
+            background: rgba(39, 174, 96, 0.15);
+            color: var(--verde-bajo);
+        }
+
+        .badge-completado {
+            background: rgba(168, 208, 141, 0.2);
+            color: #6B8E23;
+        }
+
+        .badge-en-proceso {
+            background: rgba(244, 176, 132, 0.2);
+            color: #B35806;
+        }
+
+        .badge-no-iniciado {
+            background: rgba(255, 230, 153, 0.3);
+            color: #7F6000;
+        }
+
+        /* ===== STATS SECTION ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+        }
+
+        .stat-item {
+            background: linear-gradient(135deg, rgba(39, 40, 64, 0.05) 0%, rgba(79, 85, 115, 0.05) 100%);
+            padding: 0.8rem 0.6rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: var(--light);
+            margin: 5% auto;
+            padding: 2.5rem;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 700px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            animation: slideDown 0.3s ease;
+        }
+
+        .close {
+            color: var(--secondary);
+            float: right;
+            font-size: 2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .close:hover {
+            color: var(--primary);
+        }
+
+        .modal-title {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .detail-section {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .detail-section:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-size: 0.95rem;
+            color: var(--secondary);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 1rem;
+        }
+
+        .detail-content {
+            color: var(--primary);
+            line-height: 1.8;
+        }
+
+        /* ===== INFORMACIÓN LEGAL ===== */
+        .legal-section {
+            background: rgba(39, 40, 64, 0.04);
+            border-left: 4px solid var(--accent);
+            padding: 1.5rem;
+            border-radius: 6px;
+            margin-top: 2rem;
+            font-size: 0.85rem;
+            color: var(--secondary);
+            line-height: 1.7;
+        }
+
+        .legal-title {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.9rem;
+        }
+
+        /* ===== SELLO DE AUDITADO ===== */
+        .sello-auditado-section {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sello-auditado-section img {
+            height: 150px;
+            object-fit: contain;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .header {
+                padding: 2rem 1rem;
+            }
+
+            .header-title h1 {
+                font-size: 2rem;
+            }
+
+            .header-info {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .kpi-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .logo-section img {
+                height: 60px;
+            }
+
+            .chart-title {
+                font-size: 1.3rem;
+            }
+
+            table th, table td {
+                padding: 0.75rem 0.5rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        /* ===== PRINT STYLES ===== */
+        @media print {
+            body::before {
+                display: none;
+            }
+
+            .modal {
+                display: none !important;
+            }
+
+            .tabs, .close {
+                display: none;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .chart-container {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <div class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <img id="logo" src="data:image/png;base64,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" alt="Logo AUDITAPH">
+            </div>
+            <div class="header-title">
+                <h1>INFORME EJECUTIVO DE AUDITORÍA</h1>
+            </div>
+            <div class="header-info">
+                <div class="info-item">
+                    <div class="info-label">Copropiedad</div>
+                    <div class="info-value" id="nombreCopropiedad">-</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">NIT</div>
+                    <div class="info-value" id="nitCopropiedad">-</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Corte</div>
+                    <div class="info-value" id="corteFecha">-</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="container">
+        <!-- TABS -->
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab(event, 'resumen')">📊 Resumen Ejecutivo</button>
+            <button class="tab" onclick="switchTab(event, 'gastos-soporte')">💰 Gastos sin Soporte</button>
+            <button class="tab" onclick="switchTab(event, 'gastos-planilla')">📋 Gastos sin Planilla</button>
+            <button class="tab" onclick="switchTab(event, 'hallazgos')">🔍 Hallazgos</button>
+            <button class="tab" onclick="switchTab(event, 'subsanados')">✅ Subsanados</button>
+        </div>
+
+        <!-- TAB 1: RESUMEN EJECUTIVO -->
+        <div id="resumen" class="tab-content active">
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-icon">📈</div>
+                    <div class="kpi-value" id="totalHallazgos">0</div>
+                    <div class="kpi-label">Hallazgos Identificados</div>
+                    <div class="kpi-percentage" id="pctHallazgos">-</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon">✅</div>
+                    <div class="kpi-value" id="hallazgosCompletados">0</div>
+                    <div class="kpi-label">Hallazgos Subsanados</div>
+                    <div class="kpi-percentage" id="pctCompletados">-</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon">⏳</div>
+                    <div class="kpi-value" id="hallazgosEnProceso">0</div>
+                    <div class="kpi-label">En Proceso</div>
+                    <div class="kpi-percentage" id="pctEnProceso">-</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon">🔴</div>
+                    <div class="kpi-value" id="hallazgosNoIniciados">0</div>
+                    <div class="kpi-label">No Iniciados</div>
+                    <div class="kpi-percentage" id="pctNoIniciados">-</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon">⚠️</div>
+                    <div class="kpi-value" id="gastosSinSoporte">$0</div>
+                    <div class="kpi-label">Gastos sin Soporte</div>
+                    <div class="kpi-percentage" id="kpi-requiere-accion" style="display: none;">Requiere acción</div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h2 class="chart-title">Estado de Hallazgos por Categoría</h2>
+                <div id="resumen-grid"></div>
+            </div>
+        </div>
+
+        <!-- TAB 2: GASTOS SIN SOPORTE -->
+        <div id="gastos-soporte" class="tab-content">
+            <div class="chart-container">
+                <h2 class="chart-title">Revisión de Gastos sin Soporte Documental</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Proveedor</th>
+                                <th>Documento</th>
+                                <th>Valor</th>
+                                <th>Fecha de Causación</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-gastos-soporte">
+                            <!-- Datos cargados desde JSON -->
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="2" style="text-align: right; font-weight: 700;">TOTAL</td>
+                                <td class="valor-highlight" id="total-soporte">$0</td>
+                                <td></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: GASTOS SIN PLANILLA -->
+        <div id="gastos-planilla" class="tab-content">
+            <div class="chart-container">
+                <h2 class="chart-title">Gastos sin Planilla de Seguridad Social</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Proveedor</th>
+                                <th>Documento</th>
+                                <th>Valor</th>
+                                <th>Fecha de Causación</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-gastos-planilla">
+                            <!-- Datos cargados desde JSON -->
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="2" style="text-align: right; font-weight: 700;">TOTAL</td>
+                                <td class="valor-highlight" id="total-planilla">$0</td>
+                                <td></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: HALLAZGOS -->
+        <div id="hallazgos" class="tab-content">
+            <div class="chart-container">
+                <h2 class="chart-title">Timeline de Hallazgos y Compromisos</h2>
+                <div class="gantt-wrapper">
+                    <div class="gantt-container">
+                        <div id="gantt-chart"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 5: SUBSANADOS -->
+        <div id="subsanados" class="tab-content">
+            <div class="chart-container">
+                <h2 class="chart-title">Hallazgos Subsanados</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Hallazgo</th>
+                                <th>Categoría</th>
+                                <th>Impacto</th>
+                                <th>Fecha de Subsanación</th>
+                                <th>Extensiones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body">
+                            <!-- Datos cargados desde JSON -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- SELLO DE AUDITADO -->
+                <!-- SELLO DE AUDITADO -->
+        <div class="sello-auditado-section">
+            <img src="data:image/png;base64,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" alt="Sello de Auditado AUDITAPH">
+            <p style="margin-top: 1.5rem; font-size: 1rem; color: var(--primary); font-weight: 600; text-align: center;">Revisor Fiscal: David Augusto Villarraga Cabrera</p>
+        </div>
+
+        <!-- OBSERVACIONES GENERALES -->
+        <div class="legal-section">
+            <div class="legal-title">📝 Observaciones Generales</div>
+            <div id="observaciones-variables" style="margin-bottom: 1.5rem; line-height: 1.7;"></div>
+            <div style="line-height: 1.7; color: var(--secondary);">
+                <p><strong>Notas Importantes:</strong></p>
+                <p>Este informe se basa exclusivamente en la información suministrada por la administración a la fecha de corte; la Revisoría Fiscal no asume responsabilidad por datos no entregados. Es posible que existan subsanaciones posteriores a la elaboración de este documento. La auditoría se ejecuta por etapas bajo las NIA, por lo que el alcance varía en cada fase. Este documento no constituye un dictamen.</p>
+            </div>
+        </div>
+
+        <!-- SECCIÓN LEGAL -->
+        <div class="legal-section">
+            <div class="legal-title">🔒 Protección de Contenido</div>
+            <p>El contenido de este informe es exclusivo para la copropiedad contratante y no está permitido su distribución fuera de esta. Este dashboard de auditoría, su estructura, composición, layout y su código fuente están protegidos por derechos de autor. Queda estrictamente prohibida su reproducción y distribución total o parcial, modificación, ingeniería inversa o uso no autorizado sin el consentimiento expreso de su autor. Las violaciones serán perseguidas conforme a la Ley 599 de 2000 en sus artículos 270, 271 y 272.</p>
+        </div>
+    </div>
+
+    <!-- MODAL DE DETALLES -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 class="modal-title" id="modal-title"></h2>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+        // ============================================
+        // DATOS - CARGAR DESDE EXCEL/JSON
+        // ============================================
+        
+        let datosEncabezado = {
+    nombreCopropiedad: `AGRUPACIÓN DE VIVIENDA QUINTAS DE SERREZUELA P.H.`,
+    nitCopropiedad: `832001552-7`,
+    corteFecha: `Noviembre/2025`,
+    observacionesGenerales: ``,
+    logoUrl: 'data:image/png;base64,UklGRroEAABXRUJQVlA4WAoAAAAwAAAAbQEAagAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZBTFBItgEAAAEPMP8REUJus22V7PwjAkJKoBFLtHIKsQzra1s4cugWsE4DbDaWEW8w8MP6bkcR/Z8A+ddbGZuG/2/KSyZkTRaRpz1PI+m6JiIvRQTbIIj0z1ydvJo0VeKQHGcYRYmTqqocUjVuZk8mZcHMOuB3ZNW5EhWN4ztgZhRJ1bAzFjrmUvxjjrUoqo5bMDOwA3Z9WDg2gV+wkxu4x1gRKdjuJHNIUhyaBEGVcZMM/lFW0qMy3+KsWBFFoYUtXxX94h9TuDP5gBXps8oZt9RtcUulcOw5Y90SV5oiVDacMWP2tE1hKcx84RiILmH39D3N73MZ8x0xixJEZNS94HR+ZhP2EpLKrfRJUjgVTrrfJTipXiSr7CStZMyOxCcIFQWKZ/CDonpWvNEV7rOqyJdYOCQPEk4VBqfqy8BIGeRZ5Zz1kDGDwh0oWKmDshAvCVUdBOncuNpJnBQ0lRP4yHXhjA14SBqYSdhyxssb1TFqoe9pgLnELcdKCyIZ24EwklH3ImVPwjbAD6IqY1a6v7gTsAM/wW0TXAHMwKkSdgU3SBBlcIxu2C3zEyd7d+3/g3Ln5UX5m8P0v6m//FZQOCAOAQAAsBcAnQEqbgFrAD5RII1EI6IhF8+UADgFBLS3cF4A5hoAH0AfwBP7StzwB/APwA/QD8/e/wiSPjA7a8sjApCc0ijd0Uzww3caxSWnW9YvrQU9H8d27N1Q2cyT0wgbLQsODG2QBckHfvYKnzkFyplLQr5gojmtTuAO2QxqZtMCWIrhk117ZSgQ526sTBUq6RekGDd3RTSG+TP6920EiG+LoSE3LQj3+hGBYRLPJKaVTqWRf8BsgR8YHbXlkUUr7m+d+dDGe5wAAP7oaIMv6JcjefRLo9+h9fql/+C0oeqX/4LQZn/0VAPs3HvwfLOD7JQ//q4ZH0Xp+ilfZb//6gvff0OYkjGwAOUAAAAAAAAA'
+};
+
+        let gastosSinSoporte = [];
+        let gastosSinPlanilla = [];
+        let hallazgos = [
+{
+    id: 1,
+    titulo: `Habeas Data`,
+    descripcion: `En el marco de la revisión al cumplimiento normativo en materia de protección de datos personales, se identificó que, si bien la copropiedad ha adelantado algunas gestiones preliminares, persisten deficiencias relevantes en la implementación integral del régimen de Habeas Data conforme a la Ley 1581 de 2012 y su Decreto Reglamentario 1377 de 2013, las cuales representan riesgos sancionatorios y operativos para la copropiedad.
+Aspectos identificados:
+•No se han implementado formatos de consentimiento informado para la recolección y tratamiento de datos personales de residentes, trabajadores o proveedores.
+•No existe una política de protección de datos personales publicada, aprobada ni socializada en medios físicos o digitales de la copropiedad.
+•No se ha elaborado el inventario de bases de datos ni su respectiva matriz de riesgos asociados al tratamiento, según exige la regulación vigente.
+•No se cuenta con mecanismos formales de seguimiento, verificación ni auditoría interna o externa sobre la implementación del sistema de protección de datos.`,
+    plan_accion: `Se recomienda completar la implementación del régimen de protección de datos personales, solventando los hallazgos identificados, para lo que se recomienda la contratación de un proveedor de tal servicio. `,
+    riesgos: `1. Riesgo Sancionatorio: Exposición inminente a multas y sanciones de la SIC por incumplimiento normativo.
+2.Recolección Ilegal: Tratamiento de datos sin consentimiento válido por falta de avisos de privacidad públicos.
+3. Indefensión ante Terceros: Responsabilidad legal total sobre el mal uso de datos por parte de proveedores (al no existir cláusulas contractuales).
+4. Fuga de Información: Alta probabilidad de divulgación no autorizada por consejeros y personal sin acuerdos de confidencialidad ni capacitación.
+5. Gestión Ciega de Seguridad: Imposibilidad de prevenir ataques o fugas al carecer de un inventario de datos y una matriz de riesgos.
+6. Falta de Accountability: Incapacidad de demostrar diligencia debida ante una investigación, agravando cualquier penalidad.`,
+    normativa: `Ley 1581 de 2012`,
+    estado: `En Proceso`,
+    impacto: `Alto`,
+    categoria: `Cumplimiento Normativo`,
+    fecha_identificacion: `2025-04`,
+    fecha_compromiso: `2025-11`,
+    fecha_compromiso_nueva: `2025-12`,
+    extensiones: 1,
+    es_nuevo: null
+},
+{
+    id: 2,
+    titulo: `Procedimientos NTS SI 02`,
+    descripcion: `Se identificó que la administración no ha establecido ni formalizado los procedimientos estandarizados requeridos por la norma para garantizar el control interno. Especialmente, se evidencian vacíos en la documentación de procesos críticos para:
+Gestión Documental y Registros: Aprobación, custodia, retención y disposición final (Ref. Num 4.7 y 4.8).
+Gestión Financiera: Presupuestos, control contable y obligaciones tributarias (Ref. Num 5.1).
+Mantenimiento: Cronogramas y actividades de preservación de activos (Ref. Num 5.7).
+Continuidad de la Administración: Protocolos de empalme, recepción y entrega del cargo (Ref. Num 5.9).
+Entre otros.`,
+    plan_accion: `Diseñar, documentar e institucionalizar los manuales de procedimientos para las áreas citadas. El objetivo es desvincular la operación de la persona (el administrador de turno) y anclarla a procesos institucionales, asegurando la trazabilidad, el control interno y la preservación del conocimiento (empalme) ante futuros cambios en la administración.`,
+    riesgos: `1. Pérdida de Memoria Institucional y Capital Intelectual: La inexistencia de protocolos de empalme (Num 5.9) genera una fuga crítica de información cada vez que cambia la administración. Esto obliga a la copropiedad a iniciar "desde cero" (reprocesos), perdiendo el histórico de gestiones, negociaciones y conocimientos adquiridos.
+2. Discontinuidad Operativa y Falta de Trazabilidad: Al no existir procedimientos estandarizados para el mantenimiento (Num 5.7) y la gestión documental (Num 4.7/4.8), la operación depende exclusivamente del criterio subjetivo del administrador actual. Esto impide realizar un seguimiento auditoriable y pone en riesgo la conservación del patrimonio y los activos de la copropiedad.
+3. Vulnerabilidad Financiera y Tributaria: La falta de formalización en los controles contables y presupuestales (Num 5.1) incrementa el riesgo de errores en el cumplimiento de obligaciones fiscales, pudiendo derivar en sanciones, multas o desviaciones de recursos no detectadas a tiempo.
+4. Debilidad en el Gobierno Corporativo (Ausencia de Control): La carencia de reglas claras dificulta la supervisión por parte del Consejo. Sin un estándar contra el cual medir la gestión, se crea un ambiente de discrecionalidad excesiva que impide evaluar objetivamente el desempeño del administrador.`,
+    normativa: `NTS SI 02`,
+    estado: `En Proceso`,
+    impacto: `Alto`,
+    categoria: `Cumplimiento Normativo`,
+    fecha_identificacion: `2025-04`,
+    fecha_compromiso: `2025-09`,
+    fecha_compromiso_nueva: `2025-12`,
+    extensiones: 1,
+    es_nuevo: null
+},
+{
+    id: 3,
+    titulo: `Planes de Trabajo NTS SI 02`,
+    descripcion: `No se encontró evidencia de la construcción de un plan de trabajo conforme la norma técnica, donde se plasmen las actividades a realizar por un periodo determinado para los aspectos requeridos, los cuales son los siguientes:
+	De convivencia.
+	Jurídicos
+	Administrativos
+	Financieros
+	Operativos
+	Seguridad y Prevención.`,
+    plan_accion: `Construir plan de trabajo conforme la norma para el periodo 2024 – 2025. Esto permitirá efectuar un seguimiento a la gestión del administrador por sus labores efectivamente realizadas, disminuyendo el factor subjetivo. Este plan debe ser construido y aprobado por el Consejo de Administración. `,
+    riesgos: `Deterioro Patrimonial (Riesgo Operativo): Al no haber un cronograma de mantenimiento preventivo, se opera de forma reactiva ("apaga-incendios"), lo que encarece los arreglos y desvaloriza el inmueble.
+Ineficiencia Financiera: El presupuesto se ejecuta según la urgencia del día y no según lo planeado, generando sobrecostos y posible desvío de recursos.
+Vulnerabilidad Legal y de Seguridad: Se eleva la probabilidad de omitir obligaciones legales (vencimiento de pólizas, certificaciones SG-SST) o descuidar protocolos de seguridad por falta de seguimiento.
+Falta de Gobernabilidad (El riesgo subjetivo): El Consejo de Administración pierde el control. Sin un plan aprobado, es imposible evaluar objetivamente si el administrador cumplió o no, dificultando su remoción o sanción por incumplimiento.`,
+    normativa: `NTS SI 02`,
+    estado: `Completado`,
+    impacto: `Medio`,
+    categoria: `Cumplimiento Normativo`,
+    fecha_identificacion: `2025-10`,
+    fecha_compromiso: `2025-11`,
+    fecha_compromiso_nueva: null,
+    extensiones: 0,
+    es_nuevo: null
+},
+{
+    id: 4,
+    titulo: `Código de Conducta NTS SI 05`,
+    descripcion: `Se evidenció que la copropiedad no ha implementado el Código de Conducta para la administración de propiedad horizontal, conforme a lo establecido en la Norma Técnica Sectorial NTS SI 05. Actualmente, la gestión carece de un marco formalizado que regule los principios éticos, las prácticas y el relacionamiento del administrador frente a la comunidad, los empleados, el medio ambiente, sus colegas y el manejo de la información.`,
+    plan_accion: `Institucionalizar la norma NTS SI 05 como documento de cumplimiento obligatorio y permanente dentro de la copropiedad. Para ello, se debe generar un Acta de Adhesión y Compromiso donde se transcriban los lineamientos de la norma, la cual deberá ser suscrita por el Representante Legal y su suplente, certificando su recepción, lectura, comprensión y el compromiso irrestricto de su cumplimiento.`,
+    riesgos: `1. Riesgo de Conflictos de Interés (Corrupción): Sin reglas éticas escritas, aumenta la probabilidad de que el administrador favorezca proveedores a cambio de dádivas o contrate familiares, sin que esto constituya formalmente una violación contractual clara.
+2. Indefensión Jurídica ante Faltas Éticas: Si el administrador comete una falta grave (moral o de conducta) pero no técnica, es difícil terminar el contrato con "justa causa" si no firmó un compromiso expreso de adherencia a estas normas éticas.
+3. Abuso de Poder y Clima Laboral: Se incrementa el riesgo de maltrato hacia los empleados de la copropiedad (aseo, vigilancia) o hacia los residentes, ya que no existen límites comportamentales estandarizados para el trato humano.
+4. Vulneración de la Confidencialidad: Existe un mayor riesgo de fuga de información sensible (datos de deudores, temas de seguridad o decisiones privadas del Consejo), al no haber un protocolo claro sobre el manejo ético de la información.`,
+    normativa: `NTS SI 05`,
+    estado: `Completado`,
+    impacto: `Bajo`,
+    categoria: `Cumplimiento Normativo`,
+    fecha_identificacion: `2025-08`,
+    fecha_compromiso: `2025-09`,
+    fecha_compromiso_nueva: null,
+    extensiones: 0,
+    es_nuevo: null
+},
+{
+    id: 5,
+    titulo: `Programa mantenimientos`,
+    descripcion: `Si bien la copropiedad ha demostrado diligencia en la realización de mantenimientos preventivos, no existe un procedimiento o programa formalmente consolidado que establezca los parámetros claros para el mantenimiento preventivo, correctivo, reparaciones, y renovaciones o reemplazos de los equipos. Este programa es crucial para facilitar el seguimiento y asegurar el buen funcionamiento continuo de los equipos, conforme a lo estipulado en el Numeral 5.7 de la Norma Técnica Sectorial SI 02. `,
+    plan_accion: `	Documentar y consolidar procedimiento de mantenimiento con su respectivo programa de mantenimientos, con los registros que indica el Num 5.7.3. de la citada norma. El procedimiento debe contener:
+	Inventario. 
+	Estado y condiciones de funcionamiento. 
+	Seguridad y aseguramiento 
+	Capacitación básica (cuando aplique). 
+	Programa de mantenimiento, que a su vez debe contener:
+o	Frecuencia de inspecciones y pruebas 
+o	Identificación y estadística de fallas y quejas. 
+o	Estadística de uso (frecuencia e intensidad) 
+o	Atención de emergencias. 
+	Reportes de inspección, fallas y mantenimiento. 
+	Presupuesto y costo:
+	De mantenimiento. 
+	De reposición.
+	El programa de mantenimientos debe ser revisado y actualizado periódicamente para garantizar su efectividad y adaptación a las necesidades cambiantes de la propiedad.
+	Crear el procedimiento de empalme. `,
+    riesgos: `Riesgo de Desinformación: Sin un registro claro y accesible de los mantenimientos realizados, futuros administradores o equipos de trabajo podrían carecer de la información necesaria para continuar con el ciclo de mantenimiento de manera efectiva, lo que podría llevar a la duplicación de esfuerzos o al descuido de tareas esenciales.
+Riesgo de Ineficiencia: La ausencia de un programa documentado puede dificultar la priorización de tareas y la asignación de recursos, lo que podría resultar en un uso ineficiente del tiempo y los recursos disponibles.
+Riesgo de Desgaste Prematuro: Sin un seguimiento estructurado, existe el riesgo de que algunos equipos no reciban el mantenimiento adecuado en el momento oportuno, lo que podría acelerar su desgaste y reducir su vida útil.
+Riesgo en la Continuidad del Servicio: La inexistencia de un procedimiento formal para el empalme de tareas podría generar interrupciones en la continuidad del servicio de mantenimiento en caso de cambios de personal o administración, lo que podría afectar el rendimiento y la seguridad de los equipos.`,
+    normativa: `NTS SI 02`,
+    estado: `En Proceso`,
+    impacto: `Alto`,
+    categoria: `Control Interno`,
+    fecha_identificacion: `2025-04`,
+    fecha_compromiso: `2025-11`,
+    fecha_compromiso_nueva: `2026-01`,
+    extensiones: 1,
+    es_nuevo: null
+},
+{
+    id: 6,
+    titulo: `Informe de Administración NTS SI 02`,
+    descripcion: `Revisados los informes de administración, es posible evidenciar que se pueden optimizar con mayor ajuste a los aspectos requeridos por Norma Técnica Sectorial Colombiana NTS SI 02, los cuales son los siguientes:
+1. De convivencia.
+2. Jurídicos
+3. Administrativos
+4. Financieros
+5. Operativos
+6. Seguridad y Prevención`,
+    plan_accion: `Como oportunidad de mejora, se recomienda ajustar los informes mensuales de administración conforme la norma técnica mencionada, considerando entre otras:
+1. Mencionar cuando no haya novedades en alguno de los aspectos, para evitar interpretarse como una omisión.
+En aspectos financieros del informe:
+1. Incluir informe de cuentas por pagar por antigüedad.
+2. Justificación de las variaciones significativas de la ejecución presupuestal.
+En aspectos jurídicos: 
+1. Incluir cuadro control de vigencias en contratos y pólizas. 
+2. Informe de gestión sobre los procesos de cartera.`,
+    riesgos: `1. Riesgo Operativo Crítico (Vencimiento de Contratos): La falta del "cuadro de control de vigencias" es peligrosa. Pueden vencerse pólizas de seguros, certificados de ascensores o contratos de mantenimiento sin que nadie lo note, dejando a la copropiedad desprotegida legal y técnicamente.
+2. Decisiones Financieras a Ciegas: Sin el detalle de "cuentas por pagar por antigüedad" o la justificación de desviaciones presupuestales, el Consejo puede aprobar gastos creyendo que hay flujo de caja, cuando en realidad se está acumulando deuda oculta con proveedores.
+3. Ocultamiento de Negligencia: Si se permite omitir secciones (ej. "Seguridad" o "Convivencia") en lugar de escribir "Sin Novedad", el administrador puede esconder problemas graves simplemente "olvidando" mencionarlos. El informe debe forzar a revisar cada área.`,
+    normativa: `NTS SI 02`,
+    estado: `Completado`,
+    impacto: `Bajo`,
+    categoria: `Cumplimiento Normativo`,
+    fecha_identificacion: `2025-04`,
+    fecha_compromiso: `2025-05`,
+    fecha_compromiso_nueva: null,
+    extensiones: 0,
+    es_nuevo: null
+},
+{
+    id: 7,
+    titulo: `RPH Decreto 768 Julio 7 2025`,
+    descripcion: `Verificado el Reglamento de Propiedad Horizontal (RPH) vigente, se evidenció que sus disposiciones no se encuentran armonizadas con el Decreto 768 del 7 de julio de 2025. Este desfase normativo genera riesgos significativos para la copropiedad, dado lo siguiente:
+1. El RPH omite la obligación explícita del Art. 2.2.8.18.12.1.6 de ser actualizado para garantizar que las autoridades de policía puedan actuar sin ambigüedad. Ya no se puede dejar el reglamento sin las actualizaciones en materia normativa que la Asamblea o demás estamentos hayan determinado como nuevas.
+2. No se contempla la obligación de mantener una copia actualizada del RPH y un censo de animales de compañía a disposición de las autoridades de policía para su consulta en recepción. Las normas sobre tenencia de mascotas no están alineadas con las nuevas exigencias, como la verificación del registro municipal y la póliza de responsabilidad civil para caninos de manejo especial.
+3. Los procedimientos disciplinarios internos no consideran la prohibición del Art. 2.2.8.18.12.1.1 sobre el uso de pruebas (videos, fotos) que vulneren la privacidad de la habitación.
+El RPH no regula el tratamiento de las actividades de esparcimiento que, por su permanencia, puedan ser consideradas actividades económicas y deban cumplir con los requisitos de la Ley 1801 de 2016.
+4. No se ha comunicado a los propietarios el mecanismo de cumplimiento forzoso mediante orden de policía del alcalde para la entrega de actas de asamblea, ni la consecuencia de considerar su inobservancia como un comportamiento contrario a la convivencia.
+5. El RPH podría contener restricciones sobre modificaciones a las ventanas que ahora son explícitamente permitidas por el decreto, como vidrios insonorizantes o películas de protección, generando conflictos normativos.`,
+    plan_accion: `Para mitigar los riesgos identificados, se recomienda a la administración implementar las siguientes medidas correctivas:
+1. Diagnóstico Jurídico: Realizar un análisis comparativo integral entre el RPH vigente y el Decreto 768 de 2025 para identificar la totalidad de los artículos que requieren ser modificados, incluyendo los procedimientos de entrega de actas, regulación de actividades económicas, gestión de pruebas, y normas de tenencia de mascotas, entre otros.
+2. Reforma del RPH: Elaborar un proyecto de reforma del reglamento que incorpore las nuevas obligaciones y procedimientos, para ser presentado ante la Asamblea de Propietarios.
+3. Protocolización: Una vez aprobada la reforma en la Asamblea, adelantar el trámite de elevación a escritura pública y su correspondiente registro en la Oficina de Instrumentos Públicos.
+4. Implementación de Procesos: Establecer y documentar los nuevos procedimientos internos que se derivan de la reforma, tales como el formato y mantenimiento del censo de mascotas, el protocolo para la recolección y custodia de pruebas, y los criterios para la autorización de eventos en áreas comunes.`,
+    riesgos: `1. Riesgo de Nulidad de Actuaciones: La imposición de sanciones con base en pruebas hoy consideradas inadmisibles o en normas desactualizadas podría llevar a que los procesos disciplinarios sean declarados nulos.
+2. Riesgo de Sanciones Directas: La negativa a entregar un acta de asamblea podría escalar hasta convertirse en el desacato a una orden de policía, exponiendo a la administración a medidas correctivas.
+3. Riesgo Legal y de Litigios: La aplicación de un reglamento no armonizado expone a la copropiedad a acciones de tutela por parte de residentes que se vean afectados por normas internas que contravienen una ley superior.
+4. Riesgo de Ineficacia Policial: La ambigüedad o contradicción entre el RPH y el Código de Policía puede impedir o retrasar la intervención efectiva de las autoridades en situaciones de seguridad o convivencia.
+5. Riesgo de Convivencia: La falta de reglas claras y legalmente respaldadas`,
+    normativa: `Decreto 768 de 2025 Mindefensa`,
+    estado: `No Iniciado`,
+    impacto: `Medio`,
+    categoria: `Cumplimiento Normativo`,
+    fecha_identificacion: `2025-08`,
+    fecha_compromiso: `2025-12`,
+    fecha_compromiso_nueva: null,
+    extensiones: 0,
+    es_nuevo: null
+},
+{
+    id: 8,
+    titulo: `Cerca Perimetral`,
+    descripcion: `Durante la inspección de las instalaciones físicas, se constató que la cerca perimetral se encuentra fuera de servicio. Esta situación deja vulnerables los límites de la copropiedad, anulando la función de disuasión y alerta temprana para la que fue diseñado el sistema.`,
+    plan_accion: `Gestionar de carácter prioritario el diagnóstico técnico y la reparación correctiva del sistema para restablecer su funcionamiento inmediato. Adicionalmente, se recomienda incorporar el cerramiento en un cronograma de mantenimiento preventivo periódico para evitar futuras interrupciones prolongadas del servicio.`,
+    riesgos: `1. Vulneración de la Seguridad Física (Intrusión): Al carecer de la primera línea de defensa activa, aumenta exponencialmente la probabilidad de acceso no autorizado, vandalismo o hurto a las residencias y zonas comunes, al no existir barreras que detecten o retarden el ingreso de terceros.
+2. Riesgo por "Falsa Sensación de Seguridad": Este es un riesgo crítico de comportamiento. Los residentes y el personal de vigilancia actúan bajo la premisa errónea de que el sistema los protege, lo que lleva a relajar las medidas de autocuidado (como cerrar ventanas) y disminuir la rigurosidad en las rondas de vigilancia, facilitando el actuar delictivo.
+3. Deterioro Patrimonial y Costos Correctivos: La falta de operatividad continuada acelera el deterioro de los componentes electrónicos y físicos de la cerca, lo que podría convertir una reparación menor en la necesidad de un reemplazo total del sistema, incrementando los costos para la copropiedad.`,
+    normativa: `Art. 51 Ley 675/2001`,
+    estado: `No Iniciado`,
+    impacto: `Bajo`,
+    categoria: `Control Interno`,
+    fecha_identificacion: `2025-04`,
+    fecha_compromiso: `2025-12`,
+    fecha_compromiso_nueva: null,
+    extensiones: 0,
+    es_nuevo: null
+},
+{
+    id: 9,
+    titulo: `Monitoreo de PQR`,
+    descripcion: `e evidenció que el proceso de atención a Peticiones, Quejas, Reclamos y Solicitudes (PQRS) carece de un mecanismo de auditoría o monitoreo por parte del Consejo de Administración. Actualmente, la recepción y gestión recae exclusivamente en el Administrador sin controles cruzados, lo que impide al Consejo verificar la oportunidad de las respuestas, la efectividad de las soluciones planteadas y el cumplimiento de los términos de ley.`,
+    plan_accion: `Implementar un sistema digital de radicación mediante códigos QR enlazados a un formulario institucional (ej. Google Forms). Punto Crítico: Se debe habilitar el acceso de "solo lectura" a la base de datos resultante (hoja de cálculo) para los miembros del Consejo de Administración. Esto permitirá al cuerpo colegiado ejercer su función de control en tiempo real, verificando el estado de los casos (abiertos/cerrados), los tiempos de respuesta y evitando que las solicitudes queden sin solución por omisión administrativa.`,
+    riesgos: `1. Ineficacia Administrativa Oculta: Al no existir monitoreo externo, el administrador puede ocultar, ignorar o dilatar la gestión de solicitudes complejas o incómodas. Esto genera una "gestión ciega" donde el Consejo desconoce los problemas reales de la comunidad hasta que escalan a conflictos mayores.
+2. Responsabilidad Solidaria por "Culpa in Vigilando": El Consejo de Administración tiene el deber legal de supervisar la gestión. Si una PQR no atendida (ej. un arreglo locativo urgente) deriva en un perjuicio mayor o una demanda, los consejeros podrían ser solidariamente responsables por no haber ejercido los controles necesarios sobre la administración.
+3. Riesgo Jurídico y de Silencio Administrativo: La falta de alertas tempranas y seguimiento aumenta la probabilidad de vencer los términos legales para responder Derechos de Petición (10, 15 o 30 días según la ley colombiana), exponiendo a la copropiedad a tutelas y sanciones por vulneración de derechos fundamentales.
+4. Desgaste de la Legitimidad del Consejo: Si los copropietarios perciben que sus quejas no se resuelven y que el Consejo "no hace nada" (porque no se entera), se deteriora la gobernabilidad y la confianza en el cuerpo colegiado, generando asambleas conflictivas.`,
+    normativa: `Ley Estatutaria 1755 de 2015.`,
+    estado: `En Proceso`,
+    impacto: `Alto`,
+    categoria: `Control Interno`,
+    fecha_identificacion: `2025-04`,
+    fecha_compromiso: `2025-10`,
+    fecha_compromiso_nueva: `2025-12`,
+    extensiones: 1,
+    es_nuevo: null
+},
+{
+    id: 10,
+    titulo: `Póliza de protección digital`,
+    descripcion: `Teniendo en cuenta:
+ El incremento de fraudes electrónicos efectuados por hackers a propiedades horizontales sin necesidad de usuarios, contraseñas, ni tokens.
+ La proliferación actual de cursos para la creación de malware y hackeo anunciado en plataformas como Udemy.
+ La posibilidad que actualmente existe de efectuar pagos por PSE sin la necesidad de un aprobador.
+`,
+    plan_accion: `Se recomienda proteger a la copropiedad con la adquisición de una póliza de protección digital, que le permita a la copropiedad cubrirse de pérdidas millonarias por ataques cibernéticos. Adicionalmente se recomienda cerrar la posibilidad de efectuar pagos por PSE, que a su vez permite efectuar transferencias a través de portales como Nequi, etc. `,
+    riesgos: `1. Desfalco Patrimonial por Cibercrimen: Alta probabilidad de pérdida masiva de recursos financieros debido a la sofisticación de ataques (malware, phishing o ingeniería social) que eluden las medidas de seguridad básicas. Al no requerir tokens o doble autenticación en ciertos canales, el vaciamiento de las cuentas puede ocurrir en minutos sin generar alertas inmediatas.
+2. Indefensión Financiera (Ausencia de Transferencia del Riesgo): Al no contar con una póliza de protección digital, la copropiedad asume el 100% de la pérdida en caso de fraude. Dado que las entidades bancarias suelen exonerarse de responsabilidad si se utilizaron las claves correctas (aunque hayan sido robadas), la recuperación del dinero es improbable, afectando gravemente el patrimonio común.
+3. Parálisis Operativa e Insolvencia Súbita: Un ataque exitoso que drene la tesorería dejaría a la copropiedad sin liquidez inmediata para cubrir vigilancia, servicios públicos y mantenimientos, generando una crisis operativa y de seguridad física instantánea.`,
+    normativa: null,
+    estado: `En Proceso`,
+    impacto: `Alto`,
+    categoria: `Control Interno`,
+    fecha_identificacion: `2025-04`,
+    fecha_compromiso: `2025-10`,
+    fecha_compromiso_nueva: `2025-12`,
+    extensiones: 1,
+    es_nuevo: null
+},
+{
+    id: 11,
+    titulo: `Conciliaciones Bancarias`,
+    descripcion: `Se identificó que el proceso de conciliación bancaria carece de la debida formalización documental. A la fecha, no reposan en archivo físico los extractos bancarios cruzados con los libros auxiliares contables, ni las respectivas hojas de trabajo de conciliación. Más crítico aún, no existe evidencia de revisión (firmas o vistos buenos) por parte de la Administración ni del Consejo de Administración. Actualmente, los estados financieros se están generando sin una validación supervisada de la disponibilidad real de efectivo, dependiendo exclusivamente del criterio del área contable.`,
+    plan_accion: `Institucionalizar el cierre mensual de tesorería mediante la creación de una Carpeta de Conciliaciones. Este procedimiento debe ser de cumplimiento obligatorio e incluir:
+1. Impresión mensual de la conciliación, el extracto bancario y el auxiliar contable.
+2. Protocolo de Firmas: El documento debe contar con la firma de elaboración (Contador), revisión (Administrador) y aprobación/validación (Consejero designado o Tesorero). Esta medida es indispensable para romper la dependencia funcional entre el Contador y el Administrador, garantizando un control externo por parte del Consejo.`,
+    riesgos: `1. Riesgo de Fraude y Malversación de Activos ("Jineteo"): La falta de revisión externa de los extractos permite la manipulación de saldos. Esto facilita prácticas como el "jineteo de fondos" (cubrir faltantes con ingresos posteriores) o la ocultación de retiros no autorizados, los cuales pueden permanecer indetectados durante meses si nadie coteja el banco contra la contabilidad.
+2. Falta de Razonabilidad Financiera (Información Errónea): Sin conciliaciones firmadas y revisadas, los Estados Financieros presentados a la Asamblea podrían no reflejar la realidad económica de la copropiedad. Partidas conciliatorias antiguas o errores bancarios no reclamados distorsionan el saldo real de caja, llevando a tomar decisiones presupuestales basadas en dinero que no existe.
+3. Responsabilidad Solidaria del Consejo (Culpa in vigilando): El Consejo de Administración tiene el deber de supervisar la gestión económica. Aprobar gastos o estados financieros sin haber visto la evidencia física de que la plata en bancos coincide con la contabilidad, expone a los consejeros a responder con su propio patrimonio en caso de un desfalco, por no haber ejercido su deber de vigilancia.`,
+    normativa: null,
+    estado: `En Proceso`,
+    impacto: `Alto`,
+    categoria: `Control Interno`,
+    fecha_identificacion: `2025-04`,
+    fecha_compromiso: `2025-09`,
+    fecha_compromiso_nueva: `2025-12`,
+    extensiones: 1,
+    es_nuevo: null
+},
+{
+    id: 12,
+    titulo: `Censo de mascotas`,
+    descripcion: `No se evidencia registro de caninos que permita efectuar seguimiento a la suscripción de la póliza para aquellos considerados de "manejo especial".`,
+    plan_accion: `La copropiedad en cabeza de la administración, deberá controlar el registro y solicitar a los propietarios de caninos considerados de “manejo especial”, la respectiva póliza de responsabilidad extracontractual que con este reciente decreto, se hace de obligatorio cumplimiento.
+Para efectos de la ley se entenderán como caninos de “manejo especial” los siguientes:
+1. Caninos que han tenido episodios de agresiones a personas; o le hayan causado la muerte a otros perros. 
+2. Caninos que han sido adiestrados para el ataque y la defensa.
+3. Caninos que pertenecen a una de las siguientes razas o a sus cruces o híbridos: American Staffordshire Terrier, Bullmastiff, Dóberman, Dogo Argentino, Dogo de Burdeos, Fila Brasileiro, Mastín Napolitano, Bull Terrier, Pit Bull Terrier, American Pit Bull Terrier, de presa canario, Rottweiler, Staffordshire Terrier, Tosa Japonés y aquellas nuevas razas o mezclas de razas que el Gobierno nacional determine. Se recomienda crear formato de registro de caninos, incluyendo campos relacionados con su tenencia tales como: raza, si se encuentra en la clasificación, No. de Póliza, Vigencia, Antecedentes, etc.`,
+    riesgos: `1. Riesgo legal: El incumplimiento de la obligación de registro y control de pólizas podría dar lugar a responsabilidad compartida o solidaria de la copropiedad en caso de incidentes con animales clasificados de manejo especial.
+2. Riesgo de convivencia: La ausencia de medidas preventivas frente a caninos agresivos puede derivar en conflictos entre vecinos, deterioro de la convivencia y quejas ante entes de control.`,
+    normativa: `Decreto 380 de 2022 Mindefensa`,
+    estado: `Completado`,
+    impacto: `Alto`,
+    categoria: `Cumplimiento Normativo`,
+    fecha_identificacion: `2025-09`,
+    fecha_compromiso: `2025-10`,
+    fecha_compromiso_nueva: null,
+    extensiones: 0,
+    es_nuevo: null
+},
+{
+    id: 13,
+    titulo: `Acta caja menor`,
+    descripcion: `No se evidencia constitución de acta de entrega/asignación de caja menor a la persona responsable de su custodia y manejo. `,
+    plan_accion: `La caja del conjunto debe ser asignada mediante acta donde se asigna la responsabilidad de custodia y manejo, indicando el cupo, las condiciones de manejo y la autorización de descuento al custodio en caso de faltantes. Dejando acuse de quien entrega la caja (firma) y quien la recibe. `,
+    riesgos: `1. Imposibilidad Legal de Recuperación (Riesgo Laboral): Según la legislación laboral colombiana (Código Sustantivo del Trabajo), está prohibido deducir sumas de los salarios sin mandamiento judicial o autorización escrita del trabajador. Sin el acta firmada con la cláusula de descuento, la copropiedad no puede cobrarle al empleado los faltantes de dinero, debiendo asumir la pérdida contable contra el gasto (pérdida directa).
+2. Indeterminación de la Responsabilidad (Falta de Accountability): En caso de pérdida, robo o descuadre, la ausencia de un documento de entrega permite al custodio alegar que nunca recibió el dinero, que el monto era menor o que la responsabilidad era compartida con otros, haciendo imposible demostrar la culpa o negligencia en un proceso disciplinario.
+3. Uso Indebido o Discrecional de Recursos: Al no existir condiciones de manejo pactadas por escrito, se abre la puerta al "jineteo" (préstamos personales temporales del fondo) o al pago de gastos no autorizados por la Asamblea o el Consejo, bajo la excusa de que "no existían reglas claras" sobre el destino de esos recursos.`,
+    normativa: null,
+    estado: `Completado`,
+    impacto: `Medio`,
+    categoria: `Control Interno`,
+    fecha_identificacion: `2025-04`,
+    fecha_compromiso: `2025-08`,
+    fecha_compromiso_nueva: null,
+    extensiones: 0,
+    es_nuevo: null
+},
+{
+    id: 14,
+    titulo: `Código de Conducta Consejeros`,
+    descripcion: `Se identificó que el Consejo de Administración ejerce sus funciones sin un marco normativo interno que regule su operatividad, ética y toma de decisiones. No existe un documento formal que estandarice la metodología de las reuniones, el manejo de conflictos de interés, ni los límites precisos entre la función de control (Consejo) y la función ejecutiva (Administrador).`,
+    plan_accion: `Elaborar y aprobar el "Reglamento Interno del Consejo de Administración". Este documento debe ser de obligatorio cumplimiento y regular como mínimo:
+1. Periodicidad y formalidad de las reuniones (presenciales/virtuales).
+2. Conducto regular para impartir instrucciones al Administrador (evitando órdenes individuales).
+3. Régimen de inhabilidades, incompatibilidades y manejo de conflictos de interés.
+4. Causales de remoción de un consejero (ej. inasistencia reiterada). Todos los consejeros electos deberían firmar este reglamento como requisito para ejercer el cargo.`,
+    riesgos: `1. Riesgo de Co-administración y Extralimitación: Sin reglas claras que delimiten el alcance de sus funciones, los consejeros tienden a invadir la órbita operativa del Administrador (dar órdenes a empleados, negociar directamente con proveedores), generando confusión en el mando y diluyendo la responsabilidad legal.
+2. Conflictos de Interés y Corrupción Privada: La falta de un código de ética permite que los consejeros prioricen intereses personales sobre los de la comunidad (ej. contratar a empresas de amigos o familiares) sin el deber de declararse impedidos, afectando la transparencia en la contratación.
+3. Inseguridad Jurídica en la Toma de Decisiones: Las decisiones tomadas en reuniones informales ("de pasillo") o sin el quórum reglamentado en un documento interno, son susceptibles de impugnación legal. Esto debilita la validez de las aprobaciones presupuestales o sanciones impuestas.
+4. Ineficiencia Operativa y Desgaste: La ausencia de metodología para las reuniones suele derivar en sesiones improductivas, extensas y conflictivas, lo que desmotiva la participación de propietarios idóneos y retrasa la solución de problemas urgentes de la copropiedad.`,
+    normativa: null,
+    estado: `En Proceso`,
+    impacto: `Bajo`,
+    categoria: `Control Interno`,
+    fecha_identificacion: `2025-09`,
+    fecha_compromiso: `2025-10`,
+    fecha_compromiso_nueva: `2025-12`,
+    extensiones: 1,
+    es_nuevo: null
+},
+{
+    id: 15,
+    titulo: `Decreto 2420 de 2015`,
+    descripcion: `Durante la revisión del cumplimiento del marco técnico normativo contable aplicable, se evidenció que la copropiedad no cuenta con políticas contables formalmente adoptadas, documentadas ni aprobadas por su máximo órgano social. Esta omisión persiste a pesar de que, por el volumen de sus activos y características operativas, la copropiedad se encuentra clasificada dentro del Grupo 2 de las Normas de Información Financiera (NIIF), conforme al Decreto 2420 de 2015 y sus anexos técnicos.
+Fundamento técnico: El Grupo 2 aplica a copropiedades cuyos activos superan los 500 SMMLV, lo que las obliga a aplicar el marco técnico normativo correspondiente a las NIIF para PYMES. Una política contable documentada y apropiada es obligatoria para garantizar que los estados financieros reflejen de manera fiel, consistente y comparable las transacciones de la copropiedad. Su ausencia representa una debilidad significativa en el sistema contable y de control financiero.
+`,
+    plan_accion: `1. Adoptar formalmente un documento de políticas contables que contenga los criterios aplicables bajo NIIF para PYMES (Grupo 2), incluyendo entre otros: propiedad, planta y equipo, deterioro, ingresos ordinarios, provisiones, cartera, fondo de imprevistos, entre otros.
+2. Presentar dicho documento ante el Consejo de Administración y dejar constancia de su aprobación en acta, integrándolo al archivo contable de la copropiedad.
+3. Garantizar su aplicación sistemática por parte del contador y actualizarlo en caso de cambios normativos o estructurales que afecten el tratamiento contable.`,
+    riesgos: `1. Riesgo de incumplimiento normativo: La falta de adopción formal de políticas contables contraviene lo exigido por el Decreto 2420 de 2015 (Anexo 2 – NIIF para PYMES) y puede ser objeto de salvedad en auditorías de revisoría fiscal.
+2. Riesgo de inconsistencia en el reconocimiento y medición contable: Sin criterios contables definidos, pueden generarse tratamientos dispares o arbitrarios en la clasificación, depreciación, deterioro, provisión y reconocimiento de activos, pasivos, ingresos y gastos.`,
+    normativa: `Decreto 2420 de 2015 (Anexo 2 – NIIF para PYMES)
+Orientación No. 15 del CTCP Junio 2024`,
+    estado: `En Proceso`,
+    impacto: `Alto`,
+    categoria: `Cumplimiento Normativo`,
+    fecha_identificacion: `2025-04`,
+    fecha_compromiso: `2025-10`,
+    fecha_compromiso_nueva: `2026-01`,
+    extensiones: 1,
+    es_nuevo: null
+},
+{
+    id: 16,
+    titulo: `Presencia de moho negro en Almacén, Comedor del Personal y Zona de lokers`,
+    descripcion: `Durante nuestra inspección a las instalaciones, se identificó la presencia visible de moho negro (Stachybotrys chartarum) en la parte interior del tejado de las zonas mencionadas. Esta condición representa un riesgo significativo para la salud de las personas que laboran en dichas áreas, así como una exposición legal y operativa para la copropiedad, en tanto lugar de trabajo formalmente constituido.`,
+    plan_accion: `1. Realizar una intervención inmediata en la fuente de humedad (condensación), para eliminar las condiciones que favorecen la proliferación del moho.
+2. Incluir en el plan de mantenimiento, un tratamiento preventivo y monitoreo ambiental periódico, con énfasis en ventilación, humedad relativa y limpieza de áreas cerradas.
+3. Documentar estas acciones en un informe de cumplimiento, como respaldo ante eventuales inspecciones o reclamaciones laborales.
+Este hallazgo constituye una oportunidad urgente de mejora en materia de salud ocupacional y gestión del riesgo legal, especialmente en escenarios donde existen relaciones laborales directas e indirectas con la copropiedad. El abordaje preventivo y documentado no solo garantiza un entorno saludable, sino que mitiga la posibilidad de responsabilidad solidaria ante enfermedades atribuibles al ambiente de trabajo.`,
+    riesgos: `1.Riesgo para la salud de los trabajadores y contratistas:
+o Afecciones respiratorias: La exposición prolongada a esporas de moho puede generar o agravar enfermedades como asma, bronquitis y otras infecciones respiratorias, especialmente en personas inmunocomprometidas.
+o Reacciones alérgicas: Se incluyen síntomas como congestión nasal, picazón en ojos y garganta, estornudos, tos persistente, entre otros.
+o Exposición a micotoxinas: El moho negro libera compuestos tóxicos que pueden causar irritación cutánea, ocular y de las vías respiratorias, incluso en personas sanas.
+2.Riesgo legal y económico para la copropiedad:
+o Según el marco laboral y civil vigente en Colombia, el empleador o contratante es responsable de proveer condiciones laborales seguras y saludables.
+o La exposición continuada a condiciones insalubres podría derivar en reclamaciones por enfermedad laboral, demandas o acciones por perjuicios.
+o Ante un eventual proceso legal, la copropiedad podría ser considerada solidariamente responsable, incluso sobre servicios que se encuentren tercerizados.`,
+    normativa: `Código Sustantivo del Trabajo (Art. 56 y 57)
+Normas de Saneamiento Básico, Higiene Industrial y el Sistema de Gestión de Seguridad y Salud en el Trabajo (SG-SST).`,
+    estado: `En Proceso`,
+    impacto: `Alto`,
+    categoria: `Cumplimiento Normativo`,
+    fecha_identificacion: `2025-04`,
+    fecha_compromiso: `2025-10`,
+    fecha_compromiso_nueva: `2026-01`,
+    extensiones: 1,
+    es_nuevo: null
+},
+{
+    id: 17,
+    titulo: `Diagnóstico inicial de administración`,
+    descripcion: `Considerando los numerales más importante de la NTS SI 02, descritos a continuación, el administrador debe:
+Num 4.1.: El administrador de copropiedades residenciales debe elaborar el diagnóstico de la copropiedad en el que se evalúe al menos los aspectos de convivencia, jurídicos, administrativos, financieros, operativos, seguridad y prevención, y las prioridades como base para elaborar el Plan de Trabajo.
+Num 4.4.: El administrador de copropiedades residenciales sometidas a régimen de propiedad horizontal, debe definir, implementar y mejorar uno o varios procedimientos que aseguren que en el conjunto o edificio los productos o prácticas usados no conlleven a efectos negativos para la salud o seguridad de las personas que habitan la copropiedad ni el deterioro de sus bienes.
+Num 4.6.: El administrador de copropiedades residenciales sometidas a régimen de propiedad horizontal debe definir la infraestructura necesaria para lograr la prestación del servicio de conformidad con los requisitos del mismo. La infraestructura puede incluir recursos tales como espacios de trabajo, herramientas y equipos, servicios de apoyo, tecnología de la información y las telecomunicaciones, transporte, entre otros.
+Es importante mencionar al Consejo de Administración que en nuestra experiencia, la elaboración de un diagnóstico inicial puede tomar más de un mes, mientras el Administrador se percata del estado de todas las actividades inherentes a la gestión de la copropiedad, por lo que este hallazgo es más orientado a una manera proactiva de solicitar a la administración, la fecha de este diagnóstico.`,
+    plan_accion: `Efectuar el diagnóstico integral de la copropiedad, que contemple los aspectos mínimos de la norma, sugiriendo a su vez las prioridades de esta administración. El informe debe identificar las brechas y los problemas que requieren atención inmediata y a mediano plazo, con sus respectivas justificaciones.`,
+    riesgos: `1. Gestión a Ciegas (Improvisación): Se administra de forma reactiva ("apagafuegos") y no preventiva, desviando recursos de lo realmente importante.
+2. Seguridad Comprometida: Desconocimiento de riesgos latentes (fugas, fallas estructurales) que amenazan la integridad física de residentes y empleados.
+3. Deterioro Patrimonial Acelerado: Al no identificar el estado real de los equipos e infraestructura, se pierde la oportunidad de realizar mantenimientos oportunos, encareciendo las reparaciones futuras.`,
+    normativa: `NTS SI 02`,
+    estado: `En Proceso`,
+    impacto: `Alto`,
+    categoria: `Cumplimiento Normativo`,
+    fecha_identificacion: `2025-07`,
+    fecha_compromiso: `2025-11`,
+    fecha_compromiso_nueva: `2025-12`,
+    extensiones: 1,
+    es_nuevo: null
+},
+{
+    id: 18,
+    titulo: `Manual de Convivencia`,
+    descripcion: `Durante la revisión documental y normativa de la copropiedad, se identificó que el manual de convivencia actualmente en uso no ha sido aprobado formalmente por la Asamblea General de Copropietarios, tal como lo exige la Ley 675 de 2001, lo cual constituye una omisión en el proceso de adopción de normas internas obligatorias.
+Fundamento legal:
+El artículo 38, numeral 6, de la Ley 675 de 2001, establece que corresponde a la Asamblea General: Aprobar las reformas al reglamento. Teniendo en cuenta el artículo 46 de la misma ley, deberá ser con el voto favorable de un número plural de propietarios que represente, como mínimo, el setenta por ciento (70%) de los coeficientes de copropiedad. Por tanto, para que el manual de convivencia tenga validez jurídica como instrumento regulador de la convivencia en la copropiedad, debe ser aprobado con mayoría calificada (no simple), y dicha aprobación debe quedar consignada en acta de asamblea debidamente registrada.`,
+    plan_accion: `1. Revisar y ajustar el manual de convivencia actualmente en uso, asegurando que su contenido esté alineado con la Ley 675 de 2001, la jurisprudencia vigente y los principios de convivencia pacífica.
+2. Someter el documento a aprobación en Asamblea General, mediante convocatoria con orden del día que contemple este punto, y aprobación con el voto favorable del 70% de los coeficientes de copropiedad.
+3. Una vez aprobado, publicar y socializar el manual con todos los residentes y copropietarios, asegurando que quede registrado en el libro de actas de Asamblea y anexo como documento oficial.`,
+    riesgos: `1. Riesgo de inaplicabilidad jurídica: Las normas contenidas en un manual no aprobado por la asamblea carecen de legitimidad para imponer sanciones, restricciones o medidas disciplinarias a los copropietarios o residentes, lo que puede invalidar procesos sancionatorios o generar impugnaciones.
+2. Riesgo de inseguridad normativa: La ausencia de un manual aprobado debidamente deja vacíos en las reglas de uso de bienes comunes, horarios, normas de conducta o procedimientos de convivencia, dificultando la gestión efectiva por parte de la administración.
+3. Riesgo de conflictos o demandas: La imposición de medidas disciplinarias con base en un documento no aprobado formalmente podría dar lugar a tutelas, quejas ante entidades de control o acciones por vulneración del debido proceso y derechos fundamentales.`,
+    normativa: `Art. 38 Ley 675/2001`,
+    estado: `No Iniciado`,
+    impacto: `Alto`,
+    categoria: `Cumplimiento Normativo`,
+    fecha_identificacion: `2025-04`,
+    fecha_compromiso: `2026-01`,
+    fecha_compromiso_nueva: null,
+    extensiones: 0,
+    es_nuevo: null
+},
+{
+    id: 19,
+    titulo: `Trabajo inseguro en extracción de bomba sumergible en pozo de aguas negras`,
+    descripcion: `Durante la visita de auditoría se evidenció que el personal de la copropiedad efectúa la extracción de una bomba sumergible ubicada en el pozo de aguas negras, sin utilizar los elementos de protección personal (EPP) adecuados para la labor, pese a estar expuestos a riesgos biológicos, físicos, químicos y mecánicos.
+Adicionalmente, se verificó que solo uno de los trabajadores cuenta con la clasificación de riesgo laboral Tipo V, correspondiente a actividades con exposición a residuos, lo que incrementa la vulnerabilidad para el resto del personal y, en consecuencia, el riesgo para la copropiedad.
+Se identificaron además deficiencias en la configuración del pozo que aumentan la exposición a incidentes: inexistencia de una plataforma seca para el mantenimiento de equipos, ausencia de medios seguros de descenso, estrechez del espacio que dificulta la inserción y extracción de la bomba, y riesgo de atrapamiento en extremidades.`,
+    plan_accion: `Para mitigar los riesgos identificados, se recomienda a la administración implementar las siguientes medidas correctivas:
+1. Implementar un protocolo específico para trabajos en el pozo de aguas negras, conforme a la normatividad sobre espacios confinados y manejo de aguas residuales.
+2. Dotar al personal con todos los EPP adecuados para la labor.
+3. Asegurar que todo el personal asignado que vaya a ser asignado a la actividad esté clasificado en su afiliación a la ARL bajo el riesgo Tipo 5.
+4. Adecuar el pozo para facilitar los trabajos de mantenimiento: instalación de una plataforma seca, habilitación de un sistema seguro de descenso, rediseño del espacio para reducir el riesgo de atrapamiento.
+5. Gestionar capacitación certificada al personal sobre manejo seguro de bombas sumergibles en espacios confinados.
+6. Establecer supervisión periódica de las condiciones del pozo y del cumplimiento del SGSST.
+7. Revisar que tal actividad y alcance se encuentre en los contratos de los trabajadores que intervienen en esta actividad.
+
+lmplementos de Protección Personal (EPP) sugeridos: De acuerdo con la normatividad vigente para este tipo de trabajos:
+ Arnés de seguridad con línea de vida para trabajos en espacios confinados.
+ Casco de seguridad con barbuquejo.
+ Guantes resistentes a químicos y mecánicos.
+ Botas impermeables y dieléctricas.
+ Ropa de trabajo impermeable y de manga larga.
+ Protección ocular (gafas de seguridad herméticas).
+ Protección respiratoria con filtros contra vapores y gases.`,
+    riesgos: `1. Desprotección Financiera (ARL): Negación de cobertura por clasificación de riesgo errónea, obligando a la copropiedad a pagar el 100% de los costos médicos, indemnizaciones o pensiones de sobrevivencia (Responsabilidad Patronal).
+2. Fatalidad o Accidente Grave: Riesgo inminente de muerte por asfixia (gases tóxicos) o atrapamiento al operar en espacios confinados sin protocolos ni equipos certificados.
+3. Enfermedad Laboral: Alta probabilidad de infecciones biológicas severas por contacto directo con aguas negras sin protección.
+4. Consecuencias Penales: Responsabilidad penal directa del Administrador y multas del Ministerio del Trabajo por negligencia evidente en la protección de la vida.E`,
+    normativa: `1. Ley 1562 de 2012 – Modifica el Sistema General de Riesgos Laborales.
+2. Resolución 0312 de 2019 – Estándares mínimos del SGSST.
+3. Resolución 2400 de 1979 – Normas de seguridad en el trabajo (Norma vigente no derogada en su totalidad).
+4. Decreto 1072 de 2015 – Decreto Único Reglamentario del sector trabajo.`,
+    estado: `Completado`,
+    impacto: `Alto`,
+    categoria: `Cumplimiento Normativo`,
+    fecha_identificacion: `2025-07`,
+    fecha_compromiso: `2025-08`,
+    fecha_compromiso_nueva: null,
+    extensiones: 0,
+    es_nuevo: null
+},
+{
+    id: 20,
+    titulo: `Fondo de Imprevistos`,
+    descripcion: `Durante la revisión efectuada al Fondo de Imprevistos, se verificó que la copropiedad ha realizado de manera regular la monetización de dicho fondo durante el periodo fiscal bajo examen. No obstante, al comparar el saldo registrado en la cuenta de patrimonio del Fondo de Imprevistos frente a la sumatoria de los recursos asociados en la respectiva cuenta bancaria y en las inversiones en CDT, se evidenció una diferencia consistente en un aparente mayor valor consignado en estas últimas cuentas de $19.574.109. Esta situación contraviene la técnica contable y el principio de revelación plena.`,
+    plan_accion: `1. Elaborar una conciliación formal y documentada que incluya: saldo inicial, monetizaciones realizadas, utilizaciones autorizadas y saldo final del Fondo de Imprevistos.
+2. Incorporar esta conciliación dentro de los informes periódicos presentados al Consejo de Administración, garantizando transparencia y trazabilidad.
+3. Efectuar los ajustes contables y/o reclasificaciones pertinentes para equiparar la cuenta patrimonial con las cuentas de efectivo e inversiones relacionadas.
+4. Implementar un procedimiento interno de conciliación periódica del Fondo de Imprevistos, alineado con las buenas prácticas contables y de control interno.`,
+    riesgos: `1. Presentación inadecuada de los estados financieros.
+2. Falta de trazabilidad y transparencia en el manejo de los recursos del Fondo de Imprevistos.
+3. Posibles cuestionamientos por parte de los copropietarios y del Consejo de Administración frente al uso y control del fondo.`,
+    normativa: `Ley 675 de 2001, artículo 35 – Constitución y destinación del Fondo de Imprevistos.
+Decreto 2420 de 2015 – Normas de contabilidad y aseguramiento, en especial los principios de consistencia, revelación suficiente y asociación.`,
+    estado: `Completado`,
+    impacto: `Alto`,
+    categoria: `Cumplimiento Normativo`,
+    fecha_identificacion: `2025-08`,
+    fecha_compromiso: `2025-09`,
+    fecha_compromiso_nueva: `2025-12`,
+    extensiones: 1,
+    es_nuevo: null
+},
+{
+    id: 21,
+    titulo: `Propiedad Planta y Equipo`,
+    descripcion: `Se evidenció que la copropiedad posee bienes que cumplirían con los criterios de reconocimiento bajo NIIF, sin embargo, estos no han sido incluidos en los estados financieros. Asimismo, no se cuenta con un inventario detallado que permita conocer la composición de los activos fijos, incluyendo su descripción, cantidad, costo histórico, vida útil, depreciación acumulada y gasto por depreciación.
+Dado que no se dispone de un inventario detallado de los activos de PPE, no es posible verificar la existencia y valuación de estos bienes dentro de los estados financieros. Esto impide evaluar su impacto en la presentación razonable de la información financiera, lo que constituye una limitación en el alcance sobre los rubros de Activos Fijos y Gasto por Depreciación. Adicionalmente, los activos registrados se encuentran totalmente depreciados, asiendo aún utilizados por la copropiedad.
+
+Medición de Propiedad, Planta y Equipo:
+La copropiedad debe reconocer los elementos de PPE al costo de adquisición menos cualquier descuento, rebaja o bonificación. Además, la depreciación de estos activos debe calcularse en función de la vida útil estimada y registrada en los estados financieros. En caso que los activos se hayan recibido mediante una cesión a título gratuito con un tercero no vinculado, ni relacionado de forma contractual, la copropiedad deberá elaborar una política contable teniendo en cuenta lo establecido en la Sección 24 de NIIF para las Pymes.
+
+Depreciación y deterioro:
+Si la copropiedad opta por reconocer la adquisición de estos activos como PPE, es obligatorio aplicar una política de depreciación, determinada con base en la estimación de su vida útil. Además, cualquier deterioro de valor debe ser registrado en el estado de resultados.`,
+    plan_accion: `Realizar un levantamiento físico de los activos fijos a través de un tercero especializado.
+Registrar adecuadamente los activos en los estados financieros conforme a los principios contables aplicables.`,
+    riesgos: `Adicional al tema de limitación en el alcance sobre los rubros indicados, en caso de un siniestro sobre los mismos, se podría presentar dificultad para la copropiedad al justificar la titularidad de los bienes, por lo que la aseguradora podría solicitar pruebas adicionales sobre su propiedad, aumentando el tiempo de respuesta en caso de un siniestro o eventualmente, exponer los bienes a un vacío por cobertura. `,
+    normativa: `Orientación Técnica No. 15 del CTCP`,
+    estado: `En Proceso`,
+    impacto: `Alto`,
+    categoria: `Razonabilidad EEFF`,
+    fecha_identificacion: `2025-11`,
+    fecha_compromiso: `2026-01`,
+    fecha_compromiso_nueva: null,
+    extensiones: null,
+    es_nuevo: 1
+}
+];
+
+        // ============================================
+        // FUNCIONES DE INICIALIZACIÓN
+        // ============================================
+
+        function cargarDatos() {
+            // ENCABEZADO
+            document.getElementById('nombreCopropiedad').textContent = datosEncabezado.nombreCopropiedad || '-';
+            document.getElementById('nitCopropiedad').textContent = datosEncabezado.nitCopropiedad || '-';
+            document.getElementById('corteFecha').textContent = datosEncabezado.corteFecha || '-';
+            document.getElementById('logo').src = datosEncabezado.logoUrl;
+
+            // OBSERVACIONES GENERALES
+            if (datosEncabezado.observacionesGenerales) {
+                document.getElementById('observaciones-variables').innerHTML = `<p>${datosEncabezado.observacionesGenerales}</p>`;
+            }
+
+            renderResumen();
+            renderGastos();
+            renderGantt();
+            renderTableSubsanados();
+        }
+
+        function renderResumen() {
+            const total = hallazgos.length;
+            const completados = hallazgos.filter(h => h.estado === 'Completado').length;
+            const enProceso = hallazgos.filter(h => h.estado === 'En Proceso').length;
+            const noIniciados = hallazgos.filter(h => h.estado === 'No Iniciado').length;
+            
+            const pctComp = total > 0 ? Math.round((completados / total) * 100) : 0;
+            const pctProc = total > 0 ? Math.round((enProceso / total) * 100) : 0;
+            const pctNoIni = total > 0 ? Math.round((noIniciados / total) * 100) : 0;
+
+            document.getElementById('totalHallazgos').textContent = total;
+            document.getElementById('hallazgosCompletados').textContent = completados;
+            document.getElementById('hallazgosEnProceso').textContent = enProceso;
+            document.getElementById('hallazgosNoIniciados').textContent = noIniciados;
+            document.getElementById('pctCompletados').textContent = `${pctComp}%`;
+            document.getElementById('pctEnProceso').textContent = `${pctProc}%`;
+            document.getElementById('pctNoIniciados').textContent = `${pctNoIni}%`;
+
+            const totalGastos = gastosSinSoporte.reduce((sum, g) => sum + (g.valor || 0), 0);
+            document.getElementById('gastosSinSoporte').textContent = formatearValor(totalGastos);
+
+            const pctHallazgos = total > 0 ? `Completados: ${pctComp}%` : '-';
+            document.getElementById('pctHallazgos').textContent = pctHallazgos;
+
+            // GRID DE CATEGORÍAS
+            const categorias = [...new Set(hallazgos.map(h => h.categoria))];
+            let html = '';
+            
+            categorias.forEach(cat => {
+                const catHallazgos = hallazgos.filter(h => h.categoria === cat);
+                const completados = catHallazgos.filter(h => h.estado === 'Completado').length;
+                const enProceso = catHallazgos.filter(h => h.estado === 'En Proceso').length;
+                const noIniciados = catHallazgos.filter(h => h.estado === 'No Iniciado').length;
+                const pct = catHallazgos.length > 0 ? Math.round((completados / catHallazgos.length) * 100) : 0;
+
+                html += `
+                    <div class="chart-container" style="margin-top: 1rem;">
+                        <h3 style="color: var(--primary); font-size: 1.1rem; margin-bottom: 1rem; font-weight: 700;">${cat}</h3>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-value">${catHallazgos.length}</div>
+                                <div class="stat-label">Total</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">${completados}</div>
+                                <div class="stat-label">Subsanados</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">${enProceso}</div>
+                                <div class="stat-label">En Proceso</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">${noIniciados}</div>
+                                <div class="stat-label">No Iniciados</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            document.getElementById('resumen-grid').innerHTML = html;
+        }
+
+        function formatearFecha(fechaStr) {
+            if (!fechaStr) return '-';
+            // Si la fecha tiene formato ISO con hora (YYYY-MM-DD HH:MM:SS o YYYY-MM-DDTHH:MM:SS)
+            if (fechaStr.includes('T') || fechaStr.includes(' ')) {
+                return fechaStr.split('T')[0].split(' ')[0];
+            }
+            return fechaStr;
+        }
+
+        function renderGastos() {
+            // GASTOS SIN SOPORTE
+            let htmlSoporte = '';
+            let totalSoporte = 0;
+
+            gastosSinSoporte.forEach(g => {
+                totalSoporte += g.valor || 0;
+                htmlSoporte += `
+                    <tr>
+                        <td>${g.proveedor}</td>
+                        <td>${g.documento}</td>
+                        <td class="valor-highlight">${formatearValor(g.valor)}</td>
+                        <td>${formatearFecha(g.fecha_causacion)}</td>
+                    </tr>
+                `;
+            });
+
+            document.getElementById('tabla-gastos-soporte').innerHTML = htmlSoporte;
+            document.getElementById('total-soporte').textContent = formatearValor(totalSoporte);
+            
+            // Mostrar/ocultar "Requiere acción" condicionalmente
+            const kpiRequiereAccion = document.getElementById('kpi-requiere-accion');
+            if (totalSoporte > 0) {
+                kpiRequiereAccion.style.display = 'block';
+            } else {
+                kpiRequiereAccion.style.display = 'none';
+            }
+
+            // GASTOS SIN PLANILLA
+            let htmlPlanilla = '';
+            let totalPlanilla = 0;
+
+            gastosSinPlanilla.forEach(g => {
+                totalPlanilla += g.valor || 0;
+                htmlPlanilla += `
+                    <tr>
+                        <td>${g.proveedor}</td>
+                        <td>${g.documento}</td>
+                        <td class="valor-highlight">${formatearValor(g.valor)}</td>
+                        <td>${formatearFecha(g.fecha_causacion)}</td>
+                    </tr>
+                `;
+            });
+
+            document.getElementById('tabla-gastos-planilla').innerHTML = htmlPlanilla;
+            document.getElementById('total-planilla').textContent = formatearValor(totalPlanilla);
+        }
+
+        function renderGantt() {
+            const months = ['Abr', 'May', 'Jun', 'Jul', 'Agos', 'Sep', 'Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar'];
+            const monthMap = {
+                '04': 0, '05': 1, '06': 2, '07': 3, '08': 4, '09': 5,
+                '10': 6, '11': 7, '12': 8, '01': 9, '02': 10, '03': 11
+            };
+            const ganttChart = document.getElementById('gantt-chart');
+            
+            // Header
+            let html = '<div class="gantt-header"><div class="gantt-month">Hallazgo</div>';
+            months.forEach(month => {
+                html += `<div class="gantt-month">${month}</div>`;
+            });
+            html += '</div>';
+            
+            // Filtrar hallazgos activos CON FECHAS VÁLIDAS y ORDENAR por fecha_identificacion
+            const activos = hallazgos
+                .filter(h => (h.estado === 'En Proceso' || h.estado === 'No Iniciado') 
+                          && h.fecha_identificacion && h.fecha_identificacion !== '' 
+                          && h.fecha_compromiso && h.fecha_compromiso !== '')
+                .sort((a, b) => {
+                    const fechaA = new Date(a.fecha_identificacion + '-01');
+                    const fechaB = new Date(b.fecha_identificacion + '-01');
+                    return fechaA - fechaB;
+                });
+            
+            activos.forEach(h => {
+                html += '<div class="gantt-row">';
+               const badgeNuevo = h.es_nuevo ? '<span class="badge badge-nuevo">NUEVO</span>' : '';
+                html += `<div class="gantt-task-name" onclick="showDetail(${h.id})">${h.titulo}${badgeNuevo}</div>`;
+                html += '<div class="gantt-timeline">';
+                
+                // Validar que fecha_identificacion existe
+                if (!h.fecha_identificacion) {
+                    html += '</div></div>';
+                    return;
+                }
+                
+                let startCol;
+                const [yearIdent, monthIdent] = h.fecha_identificacion.split('-');
+                
+                // Año fiscal: Abr/2025 - Mar/2026
+                // Meses 01-03 del 2025 van al INICIO (antes de Abril)
+                // Meses 04-12 del 2025 van en su posición normal
+                // Meses 01-03 del 2026 van al FINAL
+                if (yearIdent === '2024' || (yearIdent === '2025' && parseInt(monthIdent) <= 3)) {
+                    // 2024 o Ene-Mar 2025: al inicio (antes de Abril)
+                    startCol = 0;
+                } else if (yearIdent === '2025') {
+                    // Abr-Dic 2025: usar monthMap normal
+                    startCol = monthMap[monthIdent] || 0;
+                } else {
+                    // 2026 (Ene-Mar): usar monthMap (posición final)
+                    startCol = monthMap[monthIdent] || 0;
+                }
+                
+                // NUEVA LÓGICA: Usar fecha_compromiso (original) y fecha_compromiso_nueva
+                if (h.fecha_compromiso_nueva && h.fecha_compromiso_nueva !== '') {
+                    // Hay extensión
+                    const [yearComp, monthComp] = h.fecha_compromiso.split('-');
+                    const [yearNew, monthNew] = h.fecha_compromiso_nueva.split('-');
+                    const endColOriginal = monthMap[monthComp] || 0;
+                    const endColNueva = monthMap[monthNew] || 0;
+                    
+                    // Determinar color de extensión según número de extensiones
+                    let extensionClass = 'bar-extension1';
+                    if (h.extensiones && h.extensiones >= 2) {
+                        extensionClass = 'bar-extension2';
+                    }
+                    
+                    // Barra amarilla: identificación → compromiso original
+                    html += `<div class="gantt-bar bar-no-iniciado" style="grid-column: ${startCol + 1} / ${endColOriginal + 2};" onclick="showDetail(${h.id})"></div>`;
+                    // Barra naranja: compromiso original → compromiso nueva
+                    html += `<div class="gantt-bar ${extensionClass}" style="grid-column: ${endColOriginal + 2} / ${endColNueva + 2};" onclick="showDetail(${h.id})"></div>`;
+                } else {
+                    // Sin extensión, solo compromiso original
+                    const [year, month] = h.fecha_compromiso.split('-');
+                    const endCol = monthMap[month] || 0;
+                    
+                    // Barra amarilla: identificación → compromiso
+                    html += `<div class="gantt-bar bar-no-iniciado" style="grid-column: ${startCol + 1} / ${endCol + 2};" onclick="showDetail(${h.id})"></div>`;
+                }
+                
+                html += '</div></div>';
+            });
+            
+            // Agregar convenciones de color al final
+            html += `
+                <div style="margin-top: 2rem; padding: 1.5rem; background: #f9f9f9; border-radius: 8px; border: 1px solid #e0e0e0;">
+                    <h3 style="font-size: 1rem; font-weight: 700; color: var(--primary); margin-bottom: 1rem;">📊 Convenciones de Color</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; font-size: 0.9rem;">
+                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                            <div style="width: 50px; height: 24px; background: #F5F352; border: 2px solid #E6DB3A; border-radius: 4px;"></div>
+                            <span><strong>Amarillo:</strong> Período comprendido desde la identificación del hallazgo hasta el compromiso original</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                            <div style="width: 50px; height: 24px; background: #FFBA27; border: 2px solid #E6A31F; border-radius: 4px;"></div>
+                            <span><strong>Naranja claro:</strong> Extensión (1 extensión)</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                            <div style="width: 50px; height: 24px; background: #FF8916; border: 2px solid #E67812; border-radius: 4px;"></div>
+                            <span><strong>Naranja oscuro:</strong> Múltiples extensiones (2+)</span>
+                        </div>
+                    </div>
+                    <p style="margin-top: 1rem; font-size: 0.85rem; color: #666; font-style: italic;">
+                        ℹ️ Los hallazgos se ordenan cronológicamente del más antiguo al más reciente. Haga clic en las barras para ver el detalle completo.
+                    </p>
+                </div>
+            `;
+            
+            ganttChart.innerHTML = html;
+        }
+
+        function renderTableSubsanados() {
+            const tbody = document.getElementById('table-body');
+            const completados = hallazgos.filter(h => h.estado === 'Completado');
+            let html = '';
+
+            completados.forEach(h => {
+                const fechaFinal = h.fecha_compromiso_nueva || h.fecha_compromiso || '-';
+                const extensiones = h.extensiones ? `${h.extensiones} extensión(es)` : 'Sin extensiones';
+                
+                html += `
+                    <tr onclick="showDetail(${h.id})">
+                        <td>${h.titulo}</td>
+                        <td>${h.categoria}</td>
+                        <td><span class="badge badge-${h.impacto.toLowerCase()}">${h.impacto}</span></td>
+                        <td>${fechaFinal}</td>
+                        <td>${extensiones}</td>
+                    </tr>
+                `;
+            });
+
+            tbody.innerHTML = html;
+        }
+
+        function showDetail(id) {
+            const hallazgo = hallazgos.find(h => h.id === id);
+            if (!hallazgo) return;
+
+            document.getElementById('modal-title').textContent = hallazgo.titulo;
+
+            const fechaLabel = hallazgo.estado === 'Completado' ? 'Fecha de Subsanación' : 'Fecha Compromiso';
+
+            let bodyHtml = `
+                <div class="detail-section">
+                    <div class="detail-label">Estado e Impacto</div>
+                    <div class="detail-content">
+                        <span class="badge badge-${hallazgo.estado.toLowerCase().replace(' ', '-')}">${hallazgo.estado}</span>
+                        <span class="badge badge-${hallazgo.impacto.toLowerCase()}">Impacto: ${hallazgo.impacto}</span>
+                        <span class="badge" style="background: var(--accent); color: var(--primary);">${hallazgo.categoria}</span>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <div class="detail-label">Descripción del Hallazgo</div>
+                    <div class="detail-content">${hallazgo.descripcion}</div>
+                </div>
+
+                <div class="detail-section">
+                    <div class="detail-label">Plan de Acción</div>
+                    <div class="detail-content">${hallazgo.plan_accion}</div>
+                </div>
+
+                ${hallazgo.riesgos && hallazgo.riesgos !== '' && hallazgo.riesgos !== 'nan' ? `
+                    <div class="detail-section">
+                        <div class="detail-label">Riesgos Asociados</div>
+                        <div class="detail-content">${hallazgo.riesgos}</div>
+                    </div>
+                ` : ''}
+
+                ${hallazgo.normativa && hallazgo.normativa !== '' && hallazgo.normativa !== 'nan' ? `
+                    <div class="detail-section">
+                        <div class="detail-label">Normativa Aplicable</div>
+                        <div class="detail-content">${hallazgo.normativa}</div>
+                    </div>
+                ` : ''}
+
+                <div class="detail-section">
+                    <div class="detail-label">Fechas</div>
+                    <div class="detail-content">
+                        ${hallazgo.fecha_identificacion && hallazgo.fecha_identificacion !== '' ? `<strong>Fecha de Identificación:</strong> ${hallazgo.fecha_identificacion}<br>` : ''}
+                        ${hallazgo.fecha_compromiso_nueva && hallazgo.fecha_compromiso_nueva !== '' ? `<strong>Fecha Compromiso Nueva:</strong> ${hallazgo.fecha_compromiso_nueva}<br>` : ''}
+                        ${hallazgo.fecha_compromiso && hallazgo.fecha_compromiso !== '' && !hallazgo.fecha_compromiso_nueva ? `<strong>${fechaLabel}:</strong> ${hallazgo.fecha_compromiso}<br>` : ''}
+                        ${hallazgo.extensiones ? `<strong>Extensiones Solicitadas:</strong> ${hallazgo.extensiones}` : ''}
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('modal-body').innerHTML = bodyHtml;
+            document.getElementById('detailModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('detailModal').style.display = 'none';
+        }
+
+        function switchTab(evt, tabName) {
+            const tabcontents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabcontents.length; i++) {
+                tabcontents[i].classList.remove('active');
+            }
+
+            const tabs = document.getElementsByClassName('tab');
+            for (let i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
+            }
+
+            document.getElementById(tabName).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+
+        function formatearValor(valor) {
+            return new Intl.NumberFormat('es-CO', {
+                style: 'currency',
+                currency: 'COP',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(valor);
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('detailModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Protección contra inspección - Click derecho deshabilitado
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            alert('Este Dashboard ya ha sido protegido por derechos de autor. Las violaciones serán perseguidas conforme la Ley 599 de 2000 en sus artículos 270, 271 y 272.');
+            return false;
+        });
+
+        // Protección contra teclas de desarrollador
+        document.addEventListener('keydown', function(e) {
+            // F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U
+            if (e.keyCode === 123 || 
+                (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74)) ||
+                (e.ctrlKey && e.keyCode === 85)) {
+                e.preventDefault();
+                alert('Este Dashboard ya ha sido protegido por derechos de autor. Las violaciones serán perseguidas conforme la Ley 599 de 2000 en sus artículos 270, 271 y 272.');
+                return false;
+            }
+        });
+
+        // Inicializar cuando carga la página
+        window.onload = function() {
+            cargarDatos();
+        };
+    </script>
+</body>
+</html>
